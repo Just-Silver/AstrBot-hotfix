@@ -76,7 +76,9 @@ astrbot/core/utils/quoted_message/chain_parser.py
 - 调用方用 `from mod import X` → 替换 `mod.X` **无效**，必须替换**调用方模块**里的 `X`
 - `targets[].module` 填「已绑定该对象的那一层」，不是对象定义的位置
 
-`forward-content` 就是第二种：定义在 `quoted_message.chain_parser`，但 `extractor.py` 用 `from .chain_parser import OneBotPayloadParser` 绑定了引用，所以 `targets` 指向 `quoted_message.extractor`。同一个类在 `content_safety_check/stage.py` 里也被绑定，因此那里不受本补丁影响——这是有意的收敛，不是遗漏。
+`forward-content` 就是第二种：定义在 `quoted_message.chain_parser`，但 `extractor.py` 用 `from .chain_parser import OneBotPayloadParser` 绑定了引用，所以 `targets` 指向 `quoted_message.extractor`。
+
+同样引用这个模块的 `content_safety_check/stage.py` 只用到 `ReplyChainParser`（提取回复段文本），本补丁没有改这个类，所以内容安全检查链路不受影响——这是有意的收敛，不是遗漏。
 
 定位命令：
 
