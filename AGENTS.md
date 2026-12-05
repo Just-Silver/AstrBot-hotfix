@@ -13,7 +13,7 @@
 | 官方仓库（`upstream`） | https://github.com/AstrBotDevs/AstrBot |
 | 本地源码 | `E:\Code\Projects\Applications\AstrBot\upstream\AstrBot`（git clone，分支 `master`） |
 | 本地源码的 `origin` | https://github.com/Just-Silver/AstrBot（个人 fork，不含私改，仅做镜像） |
-| 当前补丁基线 | **v4.29.4**（2026-10-31） |
+| 当前补丁基线 | **v4.30.3**（2026-12-03） |
 
 ## 开发前同步（强制）
 
